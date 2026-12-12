@@ -14,7 +14,7 @@ static bool speak(const char *c) { printf("[buds say] %s\n", c); return true; }
 static bool sw(const uint8_t *id) { printf("[buds] now connected to phone %c\n", id[0]); return true; }
 
 int main(void) {
-    static const char *names[] = {"OK", "WRONG", "BLOCKED", "BUSY", "EXPIRED", "INSECURE", "RATE_LIMITED", "ERROR"};
+    static const char *names[] = {"OK", "WRONG", "BLOCKED", "BUSY", "EXPIRED", "INSECURE", "RATE_LIMITED", "ERROR", "NO_REQUEST"};
     bl_ctx c;
     bl_init(&c, (bl_hal){rnd, speak, sw});
     puts("Commands: request B | code B 123456 | reject | quit");

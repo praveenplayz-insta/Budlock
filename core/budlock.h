@@ -13,7 +13,8 @@
 #define BL_BLOCK_SLOTS 8
 
 typedef enum { BL_OK, BL_WRONG, BL_BLOCKED, BL_BUSY, BL_EXPIRED,
-               BL_INSECURE, BL_RATE_LIMITED, BL_ERROR } bl_result;
+               BL_INSECURE, BL_RATE_LIMITED, BL_ERROR,
+               BL_NO_REQUEST /* this phone has no code request open: ignored, changes nothing */ } bl_result;
 
 /* Each earbud port supplies these. */
 typedef struct {

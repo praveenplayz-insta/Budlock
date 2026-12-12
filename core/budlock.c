@@ -56,7 +56,7 @@ bl_result bl_request(bl_ctx *c, const uint8_t id[BL_ID_LEN], bool encrypted, uin
 bl_result bl_submit(bl_ctx *c, const uint8_t id[BL_ID_LEN], const char *code, bool encrypted, uint64_t now) {
     if (!encrypted) return BL_INSECURE;
     if (is_blocked(c, id, now)) return BL_BLOCKED;
-    if (!c->pending || memcmp(c->who, id, BL_ID_LEN)) return BL_WRONG;
+    if (!c->pending || memcmp(c->who, id, BL_ID_LEN)) return BL_NO_REQUEST; /* no state changes */
     if (now >= c->expires) { clear(c); return BL_EXPIRED; }
     unsigned diff = 1;
     if (code && strlen(code) == BL_CODE_LEN) { /* constant-time compare */

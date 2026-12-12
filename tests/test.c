@@ -17,9 +17,9 @@ int main(void) {
     assert(bl_request(&c, a, false, 0) == BL_INSECURE);
     assert(bl_request(&c, a, true, 0) == BL_OK);
     assert(bl_request(&c, b, true, 1) == BL_BUSY);
-    assert(bl_submit(&c, b, heard, true, 1) == BL_WRONG);   /* stolen code */
+    assert(bl_submit(&c, b, heard, true, 1) == BL_NO_REQUEST);   /* stolen code */
     assert(bl_submit(&c, a, heard, true, 2) == BL_OK);
-    assert(bl_submit(&c, a, "123456", true, 3) == BL_WRONG); /* no replay */
+    assert(bl_submit(&c, a, "123456", true, 3) == BL_NO_REQUEST); /* no replay */
 
     bl_init(&c, h);
     bl_request(&c, a, true, 0);
@@ -31,6 +31,12 @@ int main(void) {
     assert(bl_submit(&c, a, "1", true, 1) == BL_WRONG);
     assert(bl_submit(&c, a, "000000", true, 1) == BL_BLOCKED);
     assert(bl_request(&c, a, true, 2) == BL_BLOCKED);
+
+    bl_init(&c, h);
+    bl_request(&c, a, true, 0);
+    for (int i = 0; i < 10; i++) /* phone B never asked: ignored, A is unaffected */
+        assert(bl_submit(&c, b, "000000", true, 1) == BL_NO_REQUEST);
+    assert(bl_submit(&c, a, "123456", true, 2) == BL_OK);
 
     bl_init(&c, h);
     bl_request(&c, b, true, 0);
